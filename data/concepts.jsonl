@@ -1,0 +1,17 @@
+{"id": "animal", "description": "A multicellular eukaryotic organism of the kingdom Animalia"}
+{"id": "biology", "description": "The scientific study of life and living organisms"}
+{"id": "cat", "description": "A small domesticated carnivorous mammal"}
+{"id": "compiled-language", "description": "A programming language whose source code is translated to machine code before execution"}
+{"id": "dog", "description": "A domesticated carnivorous mammal, commonly kept as a pet or working animal"}
+{"id": "formal-language", "description": "A set of strings defined by precise rules, used in mathematics and computer science"}
+{"id": "interpreted-language", "description": "A programming language executed line-by-line by an interpreter at runtime"}
+{"id": "java", "description": "A statically typed, object-oriented programming language designed for portability"}
+{"id": "knowledge", "description": "Justified true belief; information or understanding acquired through experience or education"}
+{"id": "language", "description": "A structured system of communication using symbols, sounds, or gestures"}
+{"id": "mammal", "description": "A warm-blooded vertebrate of class Mammalia, characterized by hair and nursing young with milk"}
+{"id": "mathematics", "description": "The abstract science of number, quantity, and space"}
+{"id": "natural-language", "description": "A language that has evolved naturally in humans through use and repetition"}
+{"id": "physics", "description": "The branch of science concerned with the nature and properties of matter and energy"}
+{"id": "programming", "description": "The process of designing and building executable computer instructions"}
+{"id": "python", "description": "A high-level, dynamically typed programming language emphasizing code readability"}
+{"id": "science", "description": "A systematic enterprise that builds and organizes knowledge about the universe through testable explanations"}
