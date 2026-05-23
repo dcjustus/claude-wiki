@@ -9,8 +9,13 @@ wheels/
 # Virtual environments
 .venv
 
-# Claude Code
-.claude/
+# Claude Code — ignore personal data, track shared skills
+.claude/settings.json
+.claude/settings.local.json
+.claude/memory/
+.claude/plans/
+.claude/projects/
+.claude/todos/
 
 # Generated database (created by migrate.py)
 wiki.db
