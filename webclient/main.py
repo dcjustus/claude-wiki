@@ -17,7 +17,7 @@ import pathlib
 
 import httpx
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
@@ -36,35 +36,47 @@ def _api_client() -> httpx.Client:
     return httpx.Client(base_url=_api_base(), timeout=10.0)
 
 
+def _check_connect(exc: httpx.ConnectError) -> PlainTextResponse:
+    base = _api_base()
+    return PlainTextResponse(
+        f"Cannot reach API server at {base}\n\n"
+        "Make sure the server is running:\n"
+        "    uv run uvicorn server.main:app --reload\n\n"
+        f"Or set WIKI_SERVER_URL if your server is on a different address.",
+        status_code=503,
+    )
+
+
 @app.get("/", response_class=HTMLResponse)
 def index(request: Request):
     """Concept list page."""
-    with _api_client() as http:
-        resp = http.get("/concepts")
+    try:
+        with _api_client() as http:
+            resp = http.get("/concepts")
+    except httpx.ConnectError as exc:
+        return _check_connect(exc)
     resp.raise_for_status()
     concepts = resp.json()
-    return templates.TemplateResponse(
-        "index.html", {"request": request, "concepts": concepts}
-    )
+    return templates.TemplateResponse(request, "index.html", {"concepts": concepts})
 
 
 @app.get("/concepts/{concept_id}", response_class=HTMLResponse)
 def concept_detail(concept_id: str, request: Request):
     """Concept detail page with relationships and notes."""
-    with _api_client() as http:
-        concept_resp = http.get(f"/concepts/{concept_id}")
-        if concept_resp.status_code == 404:
-            raise HTTPException(status_code=404, detail=f"Concept '{concept_id}' not found")
-        concept_resp.raise_for_status()
+    try:
+        with _api_client() as http:
+            concept_resp = http.get(f"/concepts/{concept_id}")
+            if concept_resp.status_code == 404:
+                raise HTTPException(status_code=404, detail=f"Concept '{concept_id}' not found")
+            concept_resp.raise_for_status()
 
-        rels_resp = http.get(f"/concepts/{concept_id}/relationships")
-        rels_resp.raise_for_status()
+            rels_resp = http.get(f"/concepts/{concept_id}/relationships")
+            rels_resp.raise_for_status()
+    except httpx.ConnectError as exc:
+        return _check_connect(exc)
 
     return templates.TemplateResponse(
+        request,
         "concept.html",
-        {
-            "request": request,
-            "concept": concept_resp.json(),
-            "relationships": rels_resp.json(),
-        },
+        {"concept": concept_resp.json(), "relationships": rels_resp.json()},
     )
