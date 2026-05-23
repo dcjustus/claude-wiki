@@ -17,27 +17,7 @@ This pattern is called **client-server architecture**. It is one of the most imp
 
 ## Component Overview
 
-```mermaid
-graph TB
-    DB[(wiki.db\nSQLite)]
-
-    subgraph Server["REST API Server  :8000"]
-        REPO[repository.py\nSQL queries]
-        MODELS[models.py\nPydantic schemas]
-        ROUTER[routers/\nHTTP handlers]
-        REPO --> DB
-        ROUTER --> REPO
-        ROUTER --> MODELS
-    end
-
-    TUI["TUI Client\npython -m tui"]
-    WEB["Web Client\npython -m webclient"]
-    CLI["CLI Client\npython -m cli"]
-
-    TUI -->|HTTP REST| Server
-    WEB -->|HTTP REST| Server
-    CLI -->|HTTP REST| Server
-```
+![Component diagram](architecture-components.mmd)
 
 **Key rule:** The server is the *only* component that reads or writes `wiki.db`. Every other component gets data by asking the server.
 
@@ -122,30 +102,7 @@ All clients read `WIKI_SERVER_URL` from the environment (default `http://localho
 
 This walkthrough traces a single user action across the full stack.
 
-```mermaid
-sequenceDiagram
-    participant User
-    participant TUI as TUI (tui/app.py)
-    participant API as API Client (tui/api_client.py)
-    participant Server as Server (server/routers/)
-    participant Repo as Repository (server/repository.py)
-    participant DB as SQLite (wiki.db)
-
-    User->>TUI: Press Enter on "python"
-    TUI->>API: await api.get_concept("python")
-    API->>Server: GET /concepts/python
-    Server->>Repo: repo.get_concept("python")
-    Repo->>DB: SELECT id, description, notes FROM concepts WHERE id = 'python'
-    DB-->>Repo: row data
-    Repo-->>Server: Concept(id="python", ...)
-    Server-->>API: 200 OK  {"id": "python", "description": "...", "notes": "..."}
-    API-->>TUI: Concept object
-    TUI->>API: await api.get_relationships("python")
-    API->>Server: GET /concepts/python/relationships
-    Server-->>API: 200 OK  {outgoing: [...], incoming: [...]}
-    API-->>TUI: ConceptRelationships object
-    TUI-->>User: Updates the detail panel (name, description, relationships, notes)
-```
+![Sequence diagram](architecture-sequence.mmd)
 
 Each arrow in this diagram crosses a layer boundary. The TUI never knows about SQL. The server never knows about Textual widgets. This is the core benefit of layered architecture: each layer only needs to understand the layer immediately above and below it.
 

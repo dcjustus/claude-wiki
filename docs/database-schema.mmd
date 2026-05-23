@@ -1,0 +1,16 @@
+erDiagram
+    concepts {
+        TEXT id PK
+        TEXT description
+        TEXT notes
+    }
+
+    relationships {
+        INTEGER id PK
+        TEXT from_id FK
+        TEXT to_id FK
+        TEXT type
+    }
+
+    concepts ||--o{ relationships : "from_id"
+    concepts ||--o{ relationships : "to_id"

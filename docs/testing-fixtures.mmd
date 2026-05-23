@@ -1,0 +1,7 @@
+graph TD
+    db["db fixture\naiosqlite :memory: DB\nwith schema applied"]
+    repo["repo fixture\nConceptRepository(db)"]
+    client["client fixture\nhttpx.AsyncClient\nusing ASGITransport"]
+
+    db --> repo
+    db --> client

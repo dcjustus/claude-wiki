@@ -1,0 +1,22 @@
+sequenceDiagram
+    participant User
+    participant TUI as TUI (tui/app.py)
+    participant API as API Client (tui/api_client.py)
+    participant Server as Server (server/routers/)
+    participant Repo as Repository (server/repository.py)
+    participant DB as SQLite (wiki.db)
+
+    User->>TUI: Press Enter on "python"
+    TUI->>API: await api.get_concept("python")
+    API->>Server: GET /concepts/python
+    Server->>Repo: repo.get_concept("python")
+    Repo->>DB: SELECT id, description, notes FROM concepts WHERE id = 'python'
+    DB-->>Repo: row data
+    Repo-->>Server: Concept(id="python", ...)
+    Server-->>API: 200 OK  {"id": "python", "description": "...", "notes": "..."}
+    API-->>TUI: Concept object
+    TUI->>API: await api.get_relationships("python")
+    API->>Server: GET /concepts/python/relationships
+    Server-->>API: 200 OK  {outgoing: [...], incoming: [...]}
+    API-->>TUI: ConceptRelationships object
+    TUI-->>User: Updates the detail panel (name, description, relationships, notes)

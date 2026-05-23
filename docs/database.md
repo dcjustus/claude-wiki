@@ -128,23 +128,6 @@ This import is idempotent: running it again updates existing rows rather than fa
 
 ## Schema Diagram
 
-```mermaid
-erDiagram
-    concepts {
-        TEXT id PK
-        TEXT description
-        TEXT notes
-    }
-
-    relationships {
-        INTEGER id PK
-        TEXT from_id FK
-        TEXT to_id FK
-        TEXT type
-    }
-
-    concepts ||--o{ relationships : "from_id"
-    concepts ||--o{ relationships : "to_id"
-```
+![Schema diagram](database-schema.mmd)
 
 Each concept can appear as `from_id` in many relationships (outgoing edges) and as `to_id` in many relationships (incoming edges). This is a directed graph stored in a relational database.

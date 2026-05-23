@@ -89,18 +89,7 @@ FastAPI generates an OpenAPI schema automatically from the Pydantic models and p
 3. schemathesis checks that the response matches the documented shape.
 4. schemathesis also generates random valid inputs for `POST` endpoints and verifies the server accepts them.
 
-```mermaid
-graph LR
-    Models["server/models.py\n(Pydantic)"]
-    Schema["/openapi.json\n(OpenAPI)"]
-    Tests["schemathesis\n(contract tests)"]
-    Server["FastAPI\n(running app)"]
-
-    Models -->|FastAPI generates| Schema
-    Tests -->|reads| Schema
-    Tests -->|sends requests to| Server
-    Tests -->|verifies response matches| Schema
-```
+![Contract testing flow](testing-contract-flow.mmd)
 
 **Where to find them:** `tests/server/contract/test_contract_openapi.py`
 
@@ -180,15 +169,7 @@ Fixtures are reusable setup functions that pytest discovers automatically. Tests
 
 The fixtures in `tests/conftest.py` form a dependency chain:
 
-```mermaid
-graph TD
-    db["db fixture\naiosqlite :memory: DB\nwith schema applied"]
-    repo["repo fixture\nConceptRepository(db)"]
-    client["client fixture\nhttpx.AsyncClient\nusing ASGITransport"]
-
-    db --> repo
-    db --> client
-```
+![Fixture dependency graph](testing-fixtures.mmd)
 
 Using `:memory:` means every test gets a fresh, empty database. Tests cannot accidentally leave data that affects other tests.
 

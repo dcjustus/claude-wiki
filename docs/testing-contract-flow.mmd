@@ -1,0 +1,10 @@
+graph LR
+    Models["server/models.py\n(Pydantic)"]
+    Schema["/openapi.json\n(OpenAPI)"]
+    Tests["schemathesis\n(contract tests)"]
+    Server["FastAPI\n(running app)"]
+
+    Models -->|FastAPI generates| Schema
+    Tests -->|reads| Schema
+    Tests -->|sends requests to| Server
+    Tests -->|verifies response matches| Schema

@@ -1,0 +1,19 @@
+graph TB
+    DB[(wiki.db\nSQLite)]
+
+    subgraph Server["REST API Server  :8000"]
+        REPO[repository.py\nSQL queries]
+        MODELS[models.py\nPydantic schemas]
+        ROUTER[routers/\nHTTP handlers]
+        REPO --> DB
+        ROUTER --> REPO
+        ROUTER --> MODELS
+    end
+
+    TUI["TUI Client\npython -m tui"]
+    WEB["Web Client\npython -m webclient"]
+    CLI["CLI Client\npython -m cli"]
+
+    TUI -->|HTTP REST| Server
+    WEB -->|HTTP REST| Server
+    CLI -->|HTTP REST| Server
