@@ -5,6 +5,7 @@
 {"id": "dog", "description": "A domesticated carnivorous mammal, commonly kept as a pet or working animal"}
 {"id": "formal-language", "description": "A set of strings defined by precise rules, used in mathematics and computer science"}
 {"id": "interpreted-language", "description": "A programming language executed line-by-line by an interpreter at runtime"}
+{"id": "javascript", "description": "A dynamic, event-driven programming language originally designed for the browser and now ubiquitous on the server via Node.js"}
 {"id": "java", "description": "A statically typed, object-oriented programming language designed for portability"}
 {"id": "knowledge", "description": "Justified true belief; information or understanding acquired through experience or education"}
 {"id": "language", "description": "A structured system of communication using symbols, sounds, or gestures"}

@@ -11,3 +11,6 @@ wheels/
 
 # Claude Code
 .claude/
+
+# Generated database (created by migrate.py)
+wiki.db

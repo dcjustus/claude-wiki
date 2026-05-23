@@ -7,6 +7,10 @@
 {"from": "formal-language", "to": "language", "type": "broader"}
 {"from": "interpreted-language", "to": "formal-language", "type": "broader"}
 {"from": "java", "to": "compiled-language", "type": "instance"}
+{"from": "javascript", "to": "interpreted-language", "type": "instance"}
+{"from": "javascript", "to": "programming", "type": "related"}
+{"from": "javascript", "to": "python", "type": "related"}
+{"from": "javascript", "to": "java", "type": "related"}
 {"from": "java", "to": "programming", "type": "related"}
 {"from": "language", "to": "knowledge", "type": "related"}
 {"from": "mammal", "to": "animal", "type": "broader"}

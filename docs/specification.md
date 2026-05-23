@@ -1,40 +1,68 @@
 # Specification
 
+This document defines the canonical interface for claude-wiki. The REST API is the primary interface — all clients must conform to it.
+
+---
+
+## REST API
+
+The full, interactive specification is served at `http://localhost:8000/docs` when the server is running. The machine-readable OpenAPI schema is at `http://localhost:8000/openapi.json`.
+
+See [api-reference.md](api-reference.md) for a complete endpoint listing with examples.
+
+---
+
 ## Data Formats
 
-### `data/concepts.jsonl`
-One JSON object per line. Required fields:
+### Concept (API response)
 
-| Field         | Type   | Description                        |
-|---------------|--------|------------------------------------|
-| `id`          | string | Unique slug (e.g. `"compiled-language"`) |
-| `description` | string | One-sentence plain-text description |
-
-Example:
 ```json
-{"id": "python", "description": "A high-level, interpreted programming language known for readability"}
+{"id": "python", "description": "A high-level programming language", "notes": "# Python\n..."}
 ```
 
-### `data/relationships.jsonl`
-One JSON object per line. Required fields:
+| Field | Type | Notes |
+|-------|------|-------|
+| `id` | string | Lowercase hyphen-slug, e.g. `"machine-learning"`. Pattern: `^[a-z][a-z0-9-]*$` |
+| `description` | string | 1–500 characters |
+| `notes` | string | Markdown text (may be empty string) |
 
-| Field  | Type   | Description                              |
-|--------|--------|------------------------------------------|
-| `from` | string | Source concept ID                        |
-| `to`   | string | Target concept ID                        |
-| `type` | string | Relationship type (see allowed values below) |
+### Relationship (API response)
 
-Allowed `type` values: `broader`, `narrower`, `related`, `type`, `instance`
-
-Example:
 ```json
-{"from": "python", "to": "interpreted-language", "type": "broader"}
+{"id": 1, "from_id": "python", "to_id": "language", "type": "instance"}
 ```
 
-### `concepts/<id>.md`
-Optional extended notes for a concept. If present, its full content is rendered as Markdown in the notes panel. If absent, the panel falls back to the concept's `description` field.
+| Field | Type | Notes |
+|-------|------|-------|
+| `id` | integer | Auto-assigned by the server |
+| `from_id` | string | Source concept ID |
+| `to_id` | string | Target concept ID |
+| `type` | string | One of the five relationship types below |
 
-## UI Layout
+### Allowed Relationship Types
+
+| Type | Meaning |
+|------|---------|
+| `broader` | Source is a subtype of target (`cat → animal`) |
+| `narrower` | Source is more general than target (`animal → cat`) |
+| `related` | Loose association without hierarchy |
+| `type` | Source is a type of target |
+| `instance` | Source is a specific instance of target |
+
+---
+
+## Database Schema
+
+See [database.md](database.md) for the full SQLite schema.
+
+```
+concepts(id TEXT PK, description TEXT, notes TEXT)
+relationships(id INTEGER PK AUTOINCREMENT, from_id TEXT FK, to_id TEXT FK, type TEXT)
+```
+
+---
+
+## TUI Layout
 
 ```
 ┌─ Header: "Concept Graph" ─────────────────────────────────────────────┐
@@ -53,22 +81,43 @@ Optional extended notes for a concept. If present, its full content is rendered 
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
-## Keyboard Bindings
+## TUI Keyboard Bindings
 
-| Key              | Action                            |
-|------------------|-----------------------------------|
-| `↑` / `↓`        | Move cursor in focused list       |
-| `Enter` / click  | Select concept / follow relation  |
-| `←` / `Backspace`| Go back in navigation history     |
-| `/`              | Focus the search/filter input     |
-| `Escape`         | Return focus to concept list      |
-| `Tab`            | Move focus to relationship list   |
-| `q`              | Quit                              |
+| Key | Action |
+|-----|--------|
+| `↑` / `↓` | Move cursor in focused list |
+| `Enter` / click | Select concept / follow relation |
+| `←` / `Backspace` | Go back in navigation history |
+| `/` | Focus the search/filter input |
+| `Escape` | Return focus to concept list |
+| `Tab` | Move focus to relationship list |
+| `q` | Quit |
 
-## Relationship Display
+## TUI Relationship Display
 
-- Outgoing relationships are shown first, labelled "── outgoing ──"
+- Outgoing relationships shown first, labelled "── outgoing ──"
 - Incoming relationships follow, labelled "── incoming ──"
-- Each entry is colour-coded by relationship type (yellow=broader, green=narrower, cyan=related, magenta=type, blue=instance)
+- Colour-coded by type: yellow=broader, green=narrower, cyan=related, magenta=type, blue=instance
 - Separator rows are dimmed and non-navigable
-- Clicking/selecting a relationship entry navigates to the linked concept
+- Selecting a relationship entry navigates to the linked concept
+
+---
+
+## Environment Variables
+
+| Variable | Default | Used by |
+|----------|---------|---------|
+| `WIKI_SERVER_URL` | `http://localhost:8000` | TUI, CLI |
+| `WIKI_DB` | `wiki.db` (project root) | migrate.py |
+
+---
+
+## Legacy Data Format (pre-migration)
+
+The JSONL files in `data/` are the original data source. They are kept for reference and as the input to `migrate.py`. After migration they are read-only.
+
+`data/concepts.jsonl` — one object per line: `{"id": "...", "description": "..."}`
+
+`data/relationships.jsonl` — one object per line: `{"from": "...", "to": "...", "type": "..."}`
+
+`concepts/<id>.md` — optional extended notes per concept (now stored in the `notes` column)

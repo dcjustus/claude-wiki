@@ -26,8 +26,7 @@ docs/                   # Project documentation
 ## Running
 
 ```bash
-pip install -r requirements.txt
-python tui.py
+uv run tui.py
 ```
 
 ## Key Conventions

@@ -1,0 +1,94 @@
+/* claude-wiki web UI — simple, readable stylesheet */
+
+:root {
+  --bg: #1e1e2e;
+  --surface: #313244;
+  --text: #cdd6f4;
+  --muted: #6c7086;
+  --link: #89b4fa;
+  --broader: #f9e2af;
+  --narrower: #a6e3a1;
+  --related: #89dceb;
+  --type: #cba6f7;
+  --instance: #89b4fa;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-monospace, "Cascadia Code", "Fira Code", monospace;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+header {
+  padding: 1rem 2rem;
+  background: var(--surface);
+  border-bottom: 1px solid #45475a;
+}
+
+.site-title {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: var(--link);
+  text-decoration: none;
+}
+
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+h1 { margin-bottom: 0.5rem; }
+h2 { margin: 1.5rem 0 0.5rem; font-size: 1rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+h3 { margin: 0.75rem 0 0.25rem; font-size: 0.9rem; color: var(--muted); }
+
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+nav { margin-bottom: 1.5rem; color: var(--muted); }
+
+.count { color: var(--muted); margin-bottom: 1rem; font-size: 0.9rem; }
+.description { color: var(--muted); margin-left: 1rem; }
+
+.concept-list { list-style: none; }
+.concept-list li { padding: 0.3rem 0; border-bottom: 1px solid #313244; }
+.concept-list li.empty { color: var(--muted); }
+
+.relationships ul { list-style: none; }
+.relationships li { padding: 0.25rem 0; }
+
+.rel-type {
+  display: inline-block;
+  padding: 0.1em 0.5em;
+  border-radius: 3px;
+  font-size: 0.85em;
+  margin-right: 0.5em;
+  background: var(--surface);
+}
+.rel-broader  { color: var(--broader); }
+.rel-narrower { color: var(--narrower); }
+.rel-related  { color: var(--related); }
+.rel-type-tag { color: var(--type); }
+.rel-instance { color: var(--instance); }
+
+.notes { margin-top: 2rem; }
+.raw-notes {
+  background: var(--surface);
+  padding: 1rem;
+  border-radius: 4px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  font-size: 0.9em;
+  color: var(--text);
+}
+
+code {
+  background: var(--surface);
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}

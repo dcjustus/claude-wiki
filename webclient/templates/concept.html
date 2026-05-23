@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}{{ concept.id }} — claude-wiki{% endblock %}
+
+{% block content %}
+<nav><a href="/">← All concepts</a></nav>
+
+<h1>{{ concept.id }}</h1>
+<p class="description">{{ concept.description }}</p>
+
+{% set out = relationships.outgoing %}
+{% set inc = relationships.incoming %}
+
+{% if out or inc %}
+<section class="relationships">
+  <h2>Relationships</h2>
+  {% if out %}
+  <h3>Outgoing</h3>
+  <ul>
+    {% for r in out %}
+    <li>
+      <span class="rel-type rel-{{ r.type }}">{{ r.type }}</span>
+      → <a href="/concepts/{{ r.to_id }}">{{ r.to_id }}</a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% if inc %}
+  <h3>Incoming</h3>
+  <ul>
+    {% for r in inc %}
+    <li>
+      <span class="rel-type rel-{{ r.type }}">{{ r.type }}</span>
+      ← <a href="/concepts/{{ r.from_id }}">{{ r.from_id }}</a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</section>
+{% endif %}
+
+{% if concept.notes %}
+<section class="notes">
+  <h2>Notes</h2>
+  <pre class="raw-notes">{{ concept.notes }}</pre>
+</section>
+{% endif %}
+{% endblock %}
